@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise 🎉</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Screens */
+.screen {
+    display: none;
+    padding: 50px;
+    height: 100vh;
+}
+.active { display: block; }
+
+/* Buttons */
+button {
+    padding: 12px 25px;
+    margin: 15px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+}
+
+/* Cake */
+#cake {
+    font-size: 80px;
+    animation: bounce 1s infinite alternate;
+}
+@keyframes bounce {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-20px); }
+}
+
+/* Balloons */
+.balloon {
+    position: absolute;
+    bottom: -100px;
+    width: 50px;
+    height: 70px;
+    border-radius: 50%;
+    animation: float 8s linear infinite;
+}
+.balloon::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 40px;
+    background: #555;
+    left: 50%;
+    top: 60px;
+}
+@keyframes float {
+    from { transform: translateY(0); }
+    to { transform: translateY(-110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC (Put music.mp3 in same folder) -->
+<audio id="music" src="02Good_Morning_to_All(chosic.com).mp3" loop></audio>
+
+<!-- 🎬 SCREEN 1 -->
+<div class="screen active" style="background:pink;">
+    <h1>💖 Are You Ready For This? 💖</h1>
+    <button onclick="next(2)">Yes ✅</button>
+    <button onclick="next(5)">No ❌</button>
+</div>
+
+<!-- 🎬 SCREEN 2 -->
+<div class="screen" style="background:lightblue;">
+    <h1 style="font-size: 50px;" >⭐ TODAY IS YOUR SPECIAL DAY ⭐</h1>
+    <p style="font-size: 25px;" ><b>I hope today is filled with smiles, laughter, and all the happiness you deserve. 🎉  </b></p>
+    <p style="font-size: 25px;" ><b>May after this day bring you new adventures, success, and beautiful moments that turn into unforgettable memories. 💫  </b></p>
+    <p style="font-size: 25px;" ><b>⭐ Keep shining, keep smiles, and never stop being amazing. ⭐ </b></p>
+    <p  style="font-size: 25px;">You are the <b>Best</b> Brother , Son, Cousin ,etc. in World 💫</p>
+    <button onclick="next(3)">Next ➡️</button>
+</div>
+
+<!-- 🎬 SCREEN 3 (Cake) -->
+<div class="screen" style="background:pink;">
+    <h1>🎂 Happy Birthday Jayesh Dada 🎂</h1>
+    <p>Click below to cut the cake</p>
+
+    <h1 id="cake">🎂</h1>
+
+    <button onclick="cutCake()">Cut Cake 🎂</button>
+
+    <p id="msg" style="display:none; font-size:20px;">
+        🍰 Cake is cut! Happy Birthday Jayesh Dada! 🎉
+    </p>
+
+    <div id="nextBtn" style="display:none;">
+        <button onclick="next(4)">Next ➡️</button>
+    </div>
+</div>
+
+<!-- 🎬 SCREEN 4 -->
+<div class="screen" style="background:skyblue;">
+    <h2>SOME SWEET MEMORIES 💖</h2>
+    <img src="images/2.jpeg" height="400" width="420" style="border:10px solid black;">
+    <img src="images/3.jpg" height="450" width="360" style="border:10px solid black;">
+    <img src="images/4.jpg" height="440" width="360" style="border:10px solid black;">
+    <img src="images/5.jpg" height="400" width="330" style="border:10px solid black;">
+    <img src="images/6.jpg" height="300" width="430" style="border:10px solid black;">
+    <img src="images/7.jpg" height="400" width="330" style="border:10px solid black;">
+</div>
+
+<!-- 🎬 SCREEN 5 -->
+<div class="screen" style="background:pink;">
+    <h1>😢 Maybe Next Time</h1>
+    <p>Come back when you are ready ❤️</p>
+</div>
+
+<script>
+
+// 🔄 Screen control + 🎵 music control
+function next(n){
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.querySelectorAll(".screen")[n-1].classList.add("active");
+
+    let music = document.getElementById("music");
+
+    // 🎵 Play ONLY on screen 3
+    if(n === 3){
+        music.currentTime = 0;
+        music.play().catch(()=>{});
+    } else {
+        // ⛔ Stop music on all other screens
+        music.pause();
+        music.currentTime = 0;
+    }
+}
+
+// 🎈 Balloons
+for(let i=0;i<15;i++){
+    let b = document.createElement("div");
+    b.className = "balloon";
+    b.style.left = Math.random()*100 + "%";
+    b.style.background = "hsl("+Math.random()*360+",70%,60%)";
+    b.style.animationDuration = (5 + Math.random()*5) + "s";
+    document.body.appendChild(b);
+}
+
+// 🎂 Cake function
+function cutCake(){
+    document.getElementById("cake").innerHTML = "🍰";
+    document.getElementById("msg").style.display = "block";
+    document.getElementById("nextBtn").style.display = "block";
+
+    confetti({
+        particleCount: 150,
+        spread: 100
+    });
+}
+
+</script>
+
+</body>
+</html>
